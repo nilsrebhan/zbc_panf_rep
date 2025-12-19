@@ -36,12 +36,13 @@
 		id="idIconTabBarNoIcons"
 		class="sapUiResponsiveContentPadding" headerMode="Inline" tabDensityMode="Compact" >
 		<items>
+			<IconTabFilter text="{i18n>overview-tab}" key="info">
+				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.Overview" type="XML"/>
+			</IconTabFilter>
 			<IconTabFilter text="{i18n>details-tab}" key="details">
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.details.Details" type="XML"/>
 			</IconTabFilter>
-			<IconTabFilter text="{i18n>overview-tab}" key="info">
-				<Text text="Info content goes here ..." />
-			</IconTabFilter>
+			
 			
 			
 		</items>

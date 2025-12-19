@@ -20,6 +20,7 @@ sap.ui.define([
             } catch (e) {
                 console.error("Fehler beim Laden von ME", e);
             }
+            this.updateChartData();
 
         },
         onKPIRefreshed : function(oEvent){
@@ -29,6 +30,20 @@ sap.ui.define([
                 kpiTag.addStyleClass("ui5-update-blink");
             }, 500);
             
+        },
+        updateChartData : function(){
+            this.getModel("chart").setProperty("/test",[
+                {
+                    bukrs : "Bu1",
+                    value1 : 4,
+                    value2 : 3
+                },
+                {
+                    bukrs : "Bu2",
+                    value1 : 7,
+                    value2 : 2
+                }
+            ]);
         }
     });
 });

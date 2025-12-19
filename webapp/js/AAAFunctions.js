@@ -11,7 +11,7 @@ sap.ui.define([
 		},
         assignComponentModels : function(that){
 
-            var jsonModels = ["runtime","me","filterModel","kpi"];
+            var jsonModels = ["runtime","me","filterModel","kpi","chart"];
 
 			for (let index = 0; index < jsonModels.length; index++) {
 				const jsonModel = jsonModels[index];

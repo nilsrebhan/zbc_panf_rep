@@ -87,6 +87,11 @@
         "type": "sap.ui.model.json.JSONModel",
         "preload": false,
         "settings": {}
+      },
+      "chart" : {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": false,
+        "settings": {}
       }
     },
     "resources": {
