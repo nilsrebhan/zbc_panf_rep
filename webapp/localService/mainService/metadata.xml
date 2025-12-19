@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZBC_PANF_REP_SRV" xml:lang="de" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="panf" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProcessGuid"/>
+                </Key>
+                <Property Name="ProcessGuid" Type="Edm.Guid" Nullable="false" sap:unicode="false" sap:label="Schl. des Falls" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfStellBezText" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="SF Stellenbez." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StatusText" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Kurzbeschreibung" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmploymentTypeText" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Kurzbeschreibung" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceNumber" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Referenznummer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Process" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Prozess" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Prozessstatus" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InitDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Startdatum" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InitTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Startzeit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Requester" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Department" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="ObjektId" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AusStat" Type="Edm.String" Nullable="false" MaxLength="70" sap:unicode="false" sap:label="Feldwert" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmploymentType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Beschäftigung" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EffectiveBegda" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Datum" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HcApprovedBudg" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="TRUE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HcPlanung" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="TRUE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IntKandt" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Buchungskreis" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Btrtl" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="PersTeilbereich" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Persk" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="MitarbKreis" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Kostl" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Kostenstelle" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Massg" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Maßnahmengrund" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Massn" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Maßnahmenart" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Typ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfJobAquali" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="SF Job A Quali" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfJobCluster" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="SF Job Cluster" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfJobFam" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SF Job Family ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfMa" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="SF Mitarbieterkreis" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfMag" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="SF Mitarbeitergruppe" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfStellBez" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Job Titel deutsch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequesterFirstName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Antragsteller Nachname" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequesterLastName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Antragsteller Vorname" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DepartmentText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Bezeichnung" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BukrsText" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Name der Firma" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BtrtlText" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="PTBText" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PerskText" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="MAKreisbez." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IntKandFirstName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Interner Kandidat Nachname" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IntKandLastName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Interner Kandidat  Vorname" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfMaText" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="SF Mitarbeiterkreis" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SfMagText" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="SF Mitarbeitergruppe" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <ComplexType Name="me">
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Personalnr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Benutzername" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserContext" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="User Context" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="kpi">
+                <Property Name="Open" Type="Edm.Int32" Nullable="false" sap:label="Zahl" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <EntityContainer Name="ZBC_PANF_REP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="panfSet" EntityType="ZBC_PANF_REP_SRV.panf" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <FunctionImport Name="getMe" ReturnType="ZBC_PANF_REP_SRV.me" m:HttpMethod="GET"/>
+                <FunctionImport Name="getKPI" ReturnType="ZBC_PANF_REP_SRV.kpi" m:HttpMethod="GET"/>
+            </EntityContainer>
+            <atom:link rel="self" href="https://ERPTST.INTRANET.PHS:443/sap/opu/odata/sap/ZBC_PANF_REP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://ERPTST.INTRANET.PHS:443/sap/opu/odata/sap/ZBC_PANF_REP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

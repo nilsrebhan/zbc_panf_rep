@@ -1,0 +1,52 @@
+<mvc:View controllerName="phs.hcm.zbcpanfrep.controller.Overview"
+    		xmlns:mvc="sap.ui.core.mvc"
+		xmlns="sap.m"
+		xmlns:f="sap.f"
+		xmlns:layout="sap.ui.layout"
+		height="100%">
+		<f:DynamicPage id="dynamicPageId" headerExpanded="true" toggleHeaderOnTitleClick="true" stickySubheaderProvider="iconTabBar" 
+		class="sapUiNoContentPadding" preserveHeaderStateOnScroll="false">
+			<!-- DynamicPage Title -->
+			<f:title>
+				<f:DynamicPageTitle>
+					<f:heading>
+						<Title text="{i18n>title}"/>
+					</f:heading>	
+					<f:content>
+						<OverflowToolbar>
+							<GenericTag id="idKpiOpen" text="Offen"
+								status="Information"
+								press="onPressOpenPopover"
+								design="StatusIconHidden">
+								<ObjectNumber number="{kpi>/Open}"
+									emphasized="false"
+									state="Information"/>
+							</GenericTag>
+						</OverflowToolbar>
+					</f:content>
+					
+				</f:DynamicPageTitle>
+			</f:title>
+			<!-- DynamicPage Header -->
+			<f:header>
+			 <core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.header.Header" type="XML"/>
+			</f:header>
+			<f:content>
+				<IconTabBar
+		id="idIconTabBarNoIcons"
+		class="sapUiResponsiveContentPadding" headerMode="Inline" tabDensityMode="Compact" >
+		<items>
+			<IconTabFilter text="{i18n>details-tab}" key="details">
+				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.details.Details" type="XML"/>
+			</IconTabFilter>
+			<IconTabFilter text="{i18n>overview-tab}" key="info">
+				<Text text="Info content goes here ..." />
+			</IconTabFilter>
+			
+			
+		</items>
+	</IconTabBar>
+			</f:content>
+			
+		</f:DynamicPage>
+</mvc:View>

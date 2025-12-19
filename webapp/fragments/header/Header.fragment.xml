@@ -1,0 +1,5 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:f="sap.f">
+    <f:DynamicPageHeader pinnable="true">
+        <HBox></HBox>
+    </f:DynamicPageHeader>
+</core:FragmentDefinition>

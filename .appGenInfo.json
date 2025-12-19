@@ -1,0 +1,24 @@
+{
+  "generationParameters": {
+    "generationDate": "Fri Dec 19 2025 15:38:04 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://tst_001_cloning.dest/sap/opu/odata/sap/ZBC_PANF_REP_SRV",
+    "appName": "zbc_panf_rep",
+    "appTitle": "Personalanforderung Reporting",
+    "appDescription": "Personalanforderung Reporting",
+    "appNamespace": "phs.hcm",
+    "ui5Theme": "sap_fiori_3",
+    "ui5Version": "1.71.77",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.0",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
