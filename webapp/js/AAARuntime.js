@@ -43,6 +43,7 @@ sap.ui.define([
 				"debugMode": this._oRuntimeModel.getProperty("/debugMode")
 			});
 			this._oModel.sDefaultUpdateMethod = sap.ui.model.odata.UpdateMethod.Put;
+			this._oModel.setDefaultCountMode('None');
 			this._oModel.setSizeLimit(9999);
 
 			this._oModel.attachBatchRequestCompleted(this.fnBatchRequestCompleted.bind(this));
@@ -55,7 +56,13 @@ sap.ui.define([
 		},
 		initFilterModel: function () {
 			var oFilterModel = this._oComponent.getModel("filterModel");
-			var oInitialState = {};
+			var oInitialState = {
+				company : [],
+				department : [],
+				HcPlanung : "2",
+				HcApprovedBudg : "2",
+				fromDate : null
+			};
 			var oData = {
 				filters: oInitialState,
 				backup: oInitialState

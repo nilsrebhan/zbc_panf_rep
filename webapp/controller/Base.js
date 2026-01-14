@@ -25,6 +25,7 @@ sap.ui.define([
 					});
 				}.bind(this));
 		},
+		
 		startKPIRefresh: function () {
 			this.refreshKPI();
 			
@@ -42,10 +43,29 @@ sap.ui.define([
 			return new Promise(
 				function (resolve, reject) {
 					this.getView().getModel().callFunction("/getKPI", {
-
+						groupId : 'getKPI',
 						success: function (oData) {
 							delete oData.getKPI.__metadata;
 							resolve(oData.getKPI);
+						},
+						error: function (oError) {
+							reject(oError);
+						}.bind(this)
+					});
+				}.bind(this));
+		},
+		getChartData : function (aFilters) {
+
+			var filters = aFilters;
+
+			return new Promise(
+
+				function (resolve, reject) {
+					this.getView().getModel().read("/panfSet", {
+						filters : filters,
+						groupId : 'panfSet',
+						success: function (oData) {
+							resolve(oData.results);
 						},
 						error: function (oError) {
 							reject(oError);

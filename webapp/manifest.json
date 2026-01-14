@@ -41,7 +41,8 @@
       "desktop": true,
       "tablet": true,
       "phone": true
-    }
+    },
+    "fullWidth" : true
   },
   "sap.ui5": {
     "flexEnabled": true,
@@ -66,7 +67,8 @@
       "": {
         "dataSource": "mainService",
         "preload": true,
-        "settings": {}
+        "settings": {
+        }
       },
       "runtime": {
         "type": "sap.ui.model.json.JSONModel",
@@ -89,6 +91,16 @@
         "settings": {}
       },
       "chart" : {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": false,
+        "settings": {}
+      },
+      "message" : {
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": false,
+        "settings": {}
+      },
+      "localMessages": {
         "type": "sap.ui.model.json.JSONModel",
         "preload": false,
         "settings": {}

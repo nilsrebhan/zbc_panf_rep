@@ -1,5 +1,58 @@
-<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:f="sap.f">
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar">
     <f:DynamicPageHeader pinnable="true">
-        <HBox></HBox>
+        <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch"
+            filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+            <fb:filterGroupItems>
+                <fb:FilterGroupItem name="filter-company" label="{i18n>BukrsText}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <MultiComboBox name="cb-company" selectionChange="onFilter" items="{
+												path: '/companySet',
+												templateShareable: true
+											}" selectedKeys="{filterModel>/filters/company}">
+                            <core:Item key="{Id}" text="{Text}" />
+                        </MultiComboBox>
+                    </fb:control>
+                </fb:FilterGroupItem>
+                <fb:FilterGroupItem name="filter-department" label="{i18n>DepartmentText}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <MultiComboBox name="cb-department" selectionChange="onFilter" items="{
+												path: '/departmentSet',
+												templateShareable: true
+											}" selectedKeys="{filterModel>/filters/department}">
+                            <core:Item key="{Id}" text="{Text}" />
+                        </MultiComboBox>
+                    </fb:control>
+                </fb:FilterGroupItem>
+                <!--<fb:FilterGroupItem name="filter-HcPlanung" label="{i18n>HcPlanung}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <Select id="sel-HcPlanung"  selectedKey="{filterModel>/filters/HcPlanung}" change ="onFilter">
+                            <core:Item key="0" text="Nein" />
+                            <core:Item key="1" text="Ja" />
+                            <core:Item key="2" text="" />
+                        </Select>
+                    </fb:control>
+                </fb:FilterGroupItem>-->
+                <fb:FilterGroupItem name="filter-HcApprovedBudg" label="{i18n>HcApprovedBudg}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <Select id="sel-HcApprovedBudg"  selectedKey="{filterModel>/filters/HcApprovedBudg}" change ="onFilter">
+                            <core:Item key="0" text="Nein" />
+                            <core:Item key="1" text="Ja" />
+                            <core:Item key="2" text="" />
+                        </Select>
+                    </fb:control>
+                </fb:FilterGroupItem>
+                <fb:FilterGroupItem name="filter-from-date" label="{i18n>from-date}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <DatePicker 
+                            id="dp--from-date"
+                            dateValue="{filterModel>/filters/fromDate}"
+                         change ="onFilter"    
+                        valueFormat="dd-MM-yyyy" 
+                        displayFormat="short"/>
+                    </fb:control>
+                </fb:FilterGroupItem>
+            </fb:filterGroupItems>
+        </fb:FilterBar>
     </f:DynamicPageHeader>
 </core:FragmentDefinition>
