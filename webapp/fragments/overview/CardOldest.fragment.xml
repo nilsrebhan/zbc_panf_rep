@@ -6,13 +6,17 @@
 			<f:GridContainerItemLayoutData columns="6" />
 		</f:layoutData>
 		<f:header>
-			<card:Header title="{i18n>CardOldest-title}" subtitle="{i18n>default-card-subtitle}"
-				iconSrc="sap-icon://collaborate" />
+			<card:Header title="{i18n>CardOldest-title}" subtitle="{i18n>only-open-card-subtitle}"
+				iconSrc="sap-icon://BusinessSuiteInAppSymbols/icon-reminder" />
 		</f:header>
 		<f:content>
-			<List items="{chart>/oldest}" includeItemInSelection="true" busy="{chart>/busy}">
-				<StandardListItem title="{chart>SfStellBezText}" description="{ path: 'chart>InitDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
-				info="{chart>Status}"/>
+			<List items="{chart>/oldest}" includeItemInSelection="true" busy="{chart>/busy}" mode="None">
+				<!--<StandardListItem title="{chart>SfStellBezText}" description="{i18n>startedAt}: { path: 'chart>InitDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
+				info="{chart>Status}"/>-->
+				<StandardListItem title="{chart>SfStellBezText}" 
+				info="{ path: 'chart>InitDate', 
+				type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" type="Active" press=".onOpenRequestPopover($event, ${chart>ProcessGuid})"
+				description="{chart>ReferenceNumber}" infoState="Warning"/>
 			</List>
 		</f:content>
 	</f:Card>

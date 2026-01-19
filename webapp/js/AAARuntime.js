@@ -61,7 +61,9 @@ sap.ui.define([
 				department : [],
 				HcPlanung : "2",
 				HcApprovedBudg : "2",
-				fromDate : null
+				fromDate : null,
+				status : [],
+				types : []
 			};
 			var oData = {
 				filters: oInitialState,

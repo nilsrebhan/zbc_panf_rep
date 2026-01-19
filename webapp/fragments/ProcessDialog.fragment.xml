@@ -1,0 +1,47 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="processDialog" title="{SfStellBezText}" showHeader="true" resizable="true" contentWidth="750px">
+    	<IconTabBar class="sapUiResponsiveContentPadding">
+		    <items>
+                <IconTabFilter
+                    text="{i18n>tab-org-data}">
+                    <f:SimpleForm singleContainerFullSize="false" >
+                        <f:content>
+                            <Label text="{i18n>BukrsText}" />
+                            <Text  text="{BukrsText}" />
+                            <Label text="{i18n>DepartmentText}" />
+                            <Text  text="{DepartmentText}" />
+                            <Label text="{i18n>Kostl}" />
+                            <Text  text="{Kostl}" />
+                            <Label text="{i18n>ReferenceNumber}" />
+                            <Text  text="{ReferenceNumber}" />
+                        </f:content>
+                    </f:SimpleForm>
+                </IconTabFilter>
+                <IconTabFilter
+                    text="{i18n>tab-position-information}">
+                    <f:SimpleForm singleContainerFullSize="false" >
+                        <f:content>
+                            <Label text="{i18n>AusStat}" />
+                            <Text  text="{AusStat}" />
+                        </f:content>
+                    </f:SimpleForm>
+                </IconTabFilter>
+                <IconTabFilter
+                    text="{i18n>tab-posting}">
+                    <f:SimpleForm singleContainerFullSize="false" >
+                        <f:content>
+                            <Label text="{i18n>AuschreibtxtHinw}" />
+                            <Text  text="{AuschreibtxtHinw}" />
+                            <Label text="{i18n>Auschreibtxt}" />
+                            <FormattedText htmlText="{Auschreibtxt}"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </IconTabFilter>
+            </items>
+        </IconTabBar>
+        <endButton>
+        <Button text="{i18n>close}" press="onCloseDialog"/>
+        </endButton>
+    
+    </Dialog>
+</core:FragmentDefinition>

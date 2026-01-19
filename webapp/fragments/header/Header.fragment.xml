@@ -52,6 +52,27 @@
                         displayFormat="short"/>
                     </fb:control>
                 </fb:FilterGroupItem>
+                <!-- Status-->
+                <fb:FilterGroupItem name="filter-status" label="{i18n>Status}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <MultiComboBox name="cb-status" selectionChange="onFilter" selectedKeys="{filterModel>/filters/status}">
+                            <core:Item key="STARTED" text="{i18n>STARTED}" />
+	                        <core:Item key="ERROR" text="{i18n>ERROR}" />
+                            <core:Item key="APPROVED" text="{i18n>APPROVED}" />
+                            <core:Item key="REJECTED" text="{i18n>REJECTED}" />
+                            <core:Item key="WITHDRAWN" text="{i18n>WITHDRAWN}" />
+                        </MultiComboBox>
+                    </fb:control>
+                </fb:FilterGroupItem>
+                <!-- Type-->
+                <fb:FilterGroupItem name="filter-type" label="{i18n>Type}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <MultiComboBox name="cb-type" selectionChange="onFilter" selectedKeys="{filterModel>/filters/types}">
+                            <core:Item key="N" text="{i18n>type-n}" />
+                            <core:Item key="R" text="{i18n>type-r}" />
+                        </MultiComboBox>
+                    </fb:control>
+                </fb:FilterGroupItem>
             </fb:filterGroupItems>
         </fb:FilterBar>
     </f:DynamicPageHeader>

@@ -6,7 +6,7 @@
 			<f:GridContainerItemLayoutData columns="6" />
 		</f:layoutData>
 		<f:header>
-			<card:Header title="{i18n>DiagrammBukrsStatus-card-title}" subtitle="{i18n>default-card-subtitle}" iconSrc="sap-icon://pipeline-analysis" />
+			<card:Header title="{i18n>DiagrammBukrsStatus-card-title}" subtitle="{i18n>default-card-subtitle}" iconSrc="sap-icon://chevron-phase" />
 		</f:header>
 		<f:content>
 
@@ -16,7 +16,8 @@
 						<commons:ChartContainerContent>
 							<commons:content>
 								<viz:VizFrame uiConfig="{applicationSet:'fiori'}" height='400px' width="100%"
-									vizType='stacked_bar' vizProperties="{ categoryAxis : { 
+									vizType='stacked_column' vizProperties="{ 
+												categoryAxis : { 
 													label : { 
                                                         visible : true, 
                                                         hideSubLevels : true
@@ -26,6 +27,11 @@
                                                         maxWidth : '100px'
                                                     }
 												}, 
+												valueAxis : {
+													title : {
+														visible:false
+													}
+												},
 												plotArea:{
                                                     adjustScale : true,
                                                     isSmoothed : false, 
@@ -42,7 +48,7 @@
 												legend: { 
 													visible: false, 
 													isScrollable : false, 
-													title: { text : '', visible: true } 
+													title: { text : '', visible: false } 
 												} }">
 									<viz:dataset>
 										<viz.data:FlattenedDataset data="{chart>/bukrsStatus}">
@@ -51,22 +57,17 @@
 													value="{chart>BukrsText}" />
 											</viz.data:dimensions>
 											<viz.data:measures>
-												<viz.data:MeasureDefinition name="{i18n>DRAFT}" value="{chart>DRAFT}" />
-												<viz.data:MeasureDefinition name="{i18n>STARTED}"
-													value="{chart>STARTED}" />
+												<viz.data:MeasureDefinition name="{i18n>STARTED}" value="{chart>STARTED}" />
 												<viz.data:MeasureDefinition name="{i18n>ERROR}" value="{chart>ERROR}" />
-												<viz.data:MeasureDefinition name="{i18n>COMPLETED}"
-													value="{chart>COMPLETED}" />
-												<viz.data:MeasureDefinition name="{i18n>WITHDRAWN}"
-													value="{chart>WITHDRAWN}" />
-												<viz.data:MeasureDefinition name="{i18n>ARCHIVED}"
-													value="{chart>ARCHIVED}" />
+												<viz.data:MeasureDefinition name="{i18n>APPROVED}" value="{chart>APPROVED}" />
+												<viz.data:MeasureDefinition name="{i18n>REJECTED}" value="{chart>REJECTED}" />
+												<viz.data:MeasureDefinition name="{i18n>WITHDRAWN}" value="{chart>WITHDRAWN}" />
 											</viz.data:measures>
 										</viz.data:FlattenedDataset>
 									</viz:dataset>
 									<viz:feeds>
 										<viz.feeds:FeedItem id='valueAxisFeedStatus' uid="valueAxis" type="Measure"
-											values="{= [${i18n>DRAFT},${i18n>STARTED},${i18n>ERROR},${i18n>COMPLETED},${i18n>WITHDRAWN},${i18n>ARCHIVED}]}" />
+											values="{= [${i18n>STARTED},${i18n>ERROR},${i18n>APPROVED},${i18n>REJECTED},${i18n>WITHDRAWN}]}" />
 										<viz.feeds:FeedItem id='categoryAxisFeedStatus' uid="categoryAxis"
 											type="Dimension" values="{= [${i18n>bukrs}]}" />
 									</viz:feeds>

@@ -23,11 +23,20 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
     this.model.setProperty("/SfMag", this.calculateByBukrsSfMag(aData));    
     this.model.setProperty("/oldest", this.generateOldestList(aData));    
     this.model.setProperty("/department", this.calculateByDepartment(aData));
+    this.model.setProperty("/requester", this.calculateByRequester(aData));
     
   },
    C.prototype.generateOldestList = function(aData){
     var aResults = [];
-    var sorted = Array.from(aData);
+    var data = [];
+
+    for (let index = 0; index < aData.length; index++) {
+      const panf = aData[index];
+      if(panf.SfStellBezText !== "" && panf.Status === 'STARTED'){
+        data.push(panf);
+      }
+    }
+    var sorted = Array.from(data);
     sorted = sorted.sort((a, b) => a.InitDate.getTime() - b.InitDate.getTime());
     aResults = sorted.slice(0,10);
     return aResults;
@@ -81,8 +90,8 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
     var s = {
       Bukrs : 0,
       BukrsText : "",
-      HcPlanung : 0,
-      HcApprovedBudg : 0,
+      Approved : 0,
+      NotApproved : 0,
       Total : 0
     };
 
@@ -96,29 +105,30 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
           let o = Object.assign({}, s);
           o.Bukrs = panf.Bukrs;
           o.BukrsText = ( panf.BukrsText === '' ) ? 'Ohne' : panf.BukrsText;
-          o.New = 0;
-          o.Replacement = 0;
-
-          if(panf.HcPlanung){
-            o.HcPlanung = 1;
-          }
+      
+  
           if(panf.HcApprovedBudg){
-            o.HcApprovedBudg = 1;
+            o.Approved = 1;
+          }else{
+            o.NotApproved = 1;
           }
-          o.Total = 1
+
+          o.Total = o.Approved + o.NotApproved;
 
           aBukrsData.push(o);
         }else{
-          if(panf.HcPlanung){
-            aBukrsData[idx].HcPlanung = aBukrsData[idx].HcPlanung + 1; 
-          }
+ 
           if(panf.HcApprovedBudg){
-            aBukrsData[idx].HcApprovedBudg = aBukrsData[idx].HcApprovedBudg + 1;  
+            aBukrsData[idx].Approved = aBukrsData[idx].Approved + 1;  
+          }else{
+            aBukrsData[idx].NotApproved = aBukrsData[idx].NotApproved + 1;  
           }
-            aBukrsData[idx].Total = aBukrsData[idx].Total + 1;  
-        }
-      }
 
+          aBukrsData[idx].Total = aBukrsData[idx].Approved + aBukrsData[idx].NotApproved;
+
+        }
+        
+      }
     
     return aBukrsData;
   },
@@ -181,6 +191,16 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
   },
   C.prototype.calculateByBukrsStatusChart = function(aData){
 
+    var data = [];
+
+    for (let index = 0; index < aData.length; index++) {
+      const panf = aData[index];
+      
+      if(panf.Status === 'STARTED' || panf.Status === 'COMPLETED' || panf.Status === 'WITHDRAWN' || panf.Status === 'ERROR' ){
+        data.push(panf);
+      }
+    }
+
     var s = {
       Bukrs : 0,
       BukrsText : "",
@@ -197,8 +217,8 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
 
     var aBukrsData = [];
 
-    for (let index = 0; index < aData.length; index++) {
-        const panf = aData[index];
+    for (let index = 0; index < data.length; index++) {
+        const panf = data[index];
 
         let idx = aBukrsData.findIndex((e) => e.Bukrs === panf.Bukrs);
         if (idx === -1) {
@@ -243,7 +263,44 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
         }
       }
     return aDepartment;
+  },
+  C.prototype.calculateByRequester = function(aData){
+
+    var s = {
+      Requester : "",
+      RequesterFirstName : "",
+      RequesterLastName : "",
+      RequesterFullName : "",
+      Count : 0
+    };
+
+    var aRequester = [];
+
+    for (let index = 0; index < aData.length; index++) {
+
+      const panf = aData[index];
+        if (panf.Requester === '00000000'){
+          continue;
+        }
+
+        let idx = aRequester.findIndex((e) => e.Requester === panf.Requester);
+        if (idx === -1) {
+          let o = Object.assign({}, s);
+          o.Requester = panf.Requester;
+          o.RequesterFirstName = ( panf.RequesterFirstName === '' ) ? panf.Requester : panf.RequesterFirstName;
+          o.RequesterLastName = ( panf.RequesterLastName === '' ) ? panf.Requester : panf.RequesterLastName;
+          o.RequesterFullName = o.RequesterFirstName + " " + o.RequesterLastName;
+
+          o.Count = 1
+
+          aRequester.push(o);
+        }else{
+            aRequester[idx].Count = aRequester[idx].Count + 1;  
+        }
+      }
+    return aRequester;
   }
+
 
   // return the module value, in this example a class
   return C;

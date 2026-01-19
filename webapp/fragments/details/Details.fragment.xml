@@ -6,13 +6,7 @@
 			<Column sortProperty="ReferenceNumber" filterProperty="ReferenceNumber" hAlign="End" minWidth="120px">
 				<m:Label text="{i18n>ReferenceNumber}"  wrapping="true"/>
 				<template>
-					<m:Text text="{ReferenceNumber}" wrapping="false" />
-				</template>
-			</Column>
-			<Column sortProperty="SfStellBezText" filterProperty="SfStellBezText" hAlign="Begin" minWidth="200px">
-				<m:Label text="{i18n>SfStellBezText}"  wrapping="true"/>
-				<template>
-					<m:Text text="{SfStellBezText}" wrapping="true" />
+					<m:Link press=".onOpenRequestPopover($event, ${ProcessGuid})" text="{ReferenceNumber}" wrapping="false" />
 				</template>
 			</Column>
 			<Column sortProperty="BukrsText" filterProperty="BukrsText" hAlign="Begin" minWidth="150px">
@@ -21,25 +15,54 @@
 					<m:Text text="{BukrsText}" wrapping="false" />
 				</template>
 			</Column>
-			<Column sortProperty="BtrtlText" filterProperty="BtrtlText" hAlign="Begin" minWidth="150px">
-				<m:Label text="{i18n>BtrtlText}"  wrapping="true"/>
-				<template>
-					<m:Text text="{BtrtlText}" wrapping="false" />
-				</template>
-			</Column>
-			<Column sortProperty="PerskText" filterProperty="PerskText" hAlign="Begin" minWidth="150px">
-				<m:Label text="{i18n>PerskText}" wrapping="true" />
-				<template>
-					<m:Text text="{PerskText}" wrapping="false" />
-				</template>
-			</Column>
-			
 			<Column sortProperty="DepartmentText" filterProperty="DepartmentText" hAlign="Begin" minWidth="120px">
 				<m:Label text="{i18n>DepartmentText}"  wrapping="true"/>
 				<template>
 					<m:Text text="{DepartmentText}" wrapping="false" />
 				</template>
 			</Column>
+
+			<!-- Kostl -->
+			<Column sortProperty="Kostl" filterProperty="Kostl" hAlign="End" minWidth="120px">
+				<m:Label text="{i18n>Kostl}"  wrapping="true"/>
+				<template>
+					<m:Text text="{Kostl}" wrapping="false" />
+				</template>
+			</Column>
+			<!-- Status -->
+			<Column sortProperty="StatusText" filterProperty="StatusText" hAlign="Center" minWidth="120px">
+				<m:Label text="{i18n>Status}"  wrapping="true"/>
+				<template>
+					<m:Text text="{StatusText}" wrapping="false" />
+				</template>
+			</Column>
+			<!-- Requester-->
+			<Column sortProperty="RequesterLastName" filterProperty="RequesterLastName" hAlign="Begin" minWidth="150px">
+				<m:Label text="{i18n>Requester}"  wrapping="true"/>
+				<template>
+					<m:Text text="{RequesterFirstName} {RequesterLastName}" wrapping="false" />
+				</template>
+			</Column>
+			<!-- Antragsdatum-->
+			<Column sortProperty="InitDate" filterProperty="InitDate" hAlign="End" minWidth="120px">
+				<m:Label text="{i18n>InitDate}"  wrapping="true"/>
+				<template>
+					<m:Text
+						text="{ path: 'InitDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
+						wrapping="false" />
+				</template>
+			</Column>
+			<!-- Aktueller Bearbeiter-->
+			<!-- Genehmigungsdatum-->
+
+			<!-- Personalteilbereich-->
+			<Column sortProperty="BtrtlText" filterProperty="BtrtlText" hAlign="Begin" minWidth="150px">
+				<m:Label text="{i18n>BtrtlText}"  wrapping="true"/>
+				<template>
+					<m:Text text="{BtrtlText}" wrapping="false" />
+				</template>
+			</Column>
+			<!-- Type -->
 			<Column sortProperty="Type" filterProperty="Type" hAlign="Center" minWidth="150px">
 				<m:Label text="{i18n>Type}"  wrapping="true"/>
 				<template>
@@ -49,48 +72,35 @@
 					</m:HBox>
 				</template>
 			</Column>
-
-			<Column sortProperty="StatusText" filterProperty="StatusText" hAlign="Center" minWidth="120px">
-				<m:Label text="{i18n>Status}"  wrapping="true"/>
+			<Column sortProperty="PerskText" filterProperty="PerskText" hAlign="Begin" minWidth="150px">
+				<m:Label text="{i18n>PerskText}" wrapping="true" />
 				<template>
-					<m:Text text="{StatusText}" wrapping="false" />
+					<m:Text text="{PerskText}" wrapping="false" />
 				</template>
 			</Column>
-
-			<Column sortProperty="InitDate" filterProperty="InitDate" hAlign="End" minWidth="120px">
-				<m:Label text="{i18n>InitDate}"  wrapping="true"/>
-				<template>
-					<m:Text
-						text="{ path: 'InitDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
-						wrapping="false" />
-				</template>
-			</Column>
+			<!--Beschaeftigung -->
 			<Column sortProperty="EmploymentTypeText" filterProperty="EmploymentTypeText" hAlign="Begin" minWidth="150px">
 				<m:Label text="{i18n>EmploymentType}"  wrapping="true"/>
 				<template>
 					<m:Text text="{EmploymentTypeText}" wrapping="false" />
 				</template>
 			</Column>
-			<Column sortProperty="RequesterLastName" filterProperty="RequesterLastName" hAlign="Begin" minWidth="150px">
-				<m:Label text="{i18n>Requester}"  wrapping="true"/>
+			<!-- Stellenbezeichnung-->
+			<Column sortProperty="SfStellBezText" filterProperty="SfStellBezText" hAlign="Begin" minWidth="200px">
+				<m:Label text="{i18n>SfStellBezText}"  wrapping="true"/>
 				<template>
-					<m:Text text="{RequesterFirstName} {RequesterLastName}" wrapping="false" />
+					<m:Text text="{SfStellBezText}" wrapping="true" />
 				</template>
 			</Column>
-			<Column sortProperty="EffectiveBegda" filterProperty="EffectiveBegda" hAlign="End" filterOperator="sap.ui.model.type.Date" minWidth="120px">
-				<m:Label text="{i18n>EffectiveBegda}" wrapping="true" />
-				<template>
-					<m:Text
-						text="{ path: 'EffectiveBegda', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
-						wrapping="false" />
-				</template>
-			</Column>
+			<!--
 			<Column sortProperty="HcApprovedBudg" filterProperty="HcApprovedBudg" hAlign="Center" filterOperator="sap.ui.model.type.Boolean" minWidth="120px">
 				<m:Label text="{i18n>HcApprovedBudg}" wrapping="true" />
 				<template>
 					<core:Icon src="sap-icon://verified" visible="{StatHcApprovedBudgus}"/>
 				</template>
 			</Column>
+			-->
+			<!---->
 			<!--<Column sortProperty="HcPlanung" filterProperty="HcPlanung" hAlign="Center" minWidth="120px">
 				<m:Label text="{i18n>HcPlanung}" wrapping="true"/>
 				<template>

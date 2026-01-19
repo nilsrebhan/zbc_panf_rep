@@ -7,7 +7,7 @@
 		</f:layoutData>
 		<f:header>
 			<card:Header title="{i18n>DiagrammBukrsHC-card-title}" subtitle="{i18n>default-card-subtitle}"
-				iconSrc="sap-icon://add-activity" />
+				iconSrc="sap-icon://BusinessSuiteInAppSymbols/icon-section" />
 		</f:header>
 		<f:content>
 				<commons:ChartContainer showFullScreen="true" showPersonalization="false" autoAdjustHeight="false"
@@ -16,7 +16,7 @@
 						<commons:ChartContainerContent>
 							<commons:content>
 								<viz:VizFrame uiConfig="{applicationSet:'fiori'}" height='400px' width="100%"
-									vizType='column' vizProperties="{ categoryAxis : { 
+									vizType='stacked_column' vizProperties="{ categoryAxis : { 
 													label : { 
                                                         visible : true, 
                                                         hideSubLevels : true
@@ -51,17 +51,17 @@
 													value="{chart>BukrsText}" />
 											</viz.data:dimensions>
 											<viz.data:measures>
-												<viz.data:MeasureDefinition name="{i18n>Total}" value="{chart>Total}" />
-												<viz.data:MeasureDefinition name="{i18n>HcPlanung}"
-													value="{chart>HcPlanung}" />
-												<viz.data:MeasureDefinition name="{i18n>HcApprovedBudg}"
-													value="{chart>HcApprovedBudg}" />
+												<!--<viz.data:MeasureDefinition name="{i18n>Total}" value="{chart>Total}" />-->
+												<viz.data:MeasureDefinition name="{i18n>Approved}"
+													value="{chart>Approved}" />
+												<viz.data:MeasureDefinition name="{i18n>NotApproved}"
+													value="{chart>NotApproved}" />
 											</viz.data:measures>
 										</viz.data:FlattenedDataset>
 									</viz:dataset>
 									<viz:feeds>
 										<viz.feeds:FeedItem id='valueAxisFeedHC' uid="valueAxis" type="Measure"
-											values="{= [${i18n>Total},${i18n>HcPlanung},${i18n>HcApprovedBudg}]}" />
+											values="{= [${i18n>Approved},${i18n>NotApproved}]}" />
 										<viz.feeds:FeedItem id='categoryAxisFeedHC' uid="categoryAxis" type="Dimension"
 											values="{= [${i18n>bukrs}]}" />
 									</viz:feeds>

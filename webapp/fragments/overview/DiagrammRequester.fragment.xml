@@ -1,0 +1,71 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:viz="sap.viz.ui5.controls" xmlns:layout="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:commons="sap.suite.ui.commons" xmlns:card="sap.f.cards">
+	<f:Card>
+		<f:layoutData>
+			<f:GridContainerItemLayoutData columns="6" />
+		</f:layoutData>
+		<f:header>
+			<card:Header title="{i18n>DiagrammRequester-card-title}" subtitle="{i18n>default-card-subtitle}"
+				iconSrc="sap-icon://person-placeholder" />
+		</f:header>
+		<f:content>
+				<commons:ChartContainer showFullScreen="true" showPersonalization="false" autoAdjustHeight="false"
+					busy="{chart>/busy}" busyIndicatorDelay="0" showLegend="false">
+					<commons:content>
+						<commons:ChartContainerContent>
+							<commons:content>
+								<viz:VizFrame uiConfig="{applicationSet:'fiori'}" height='400px' width="100%"
+									vizType='column' vizProperties="{ categoryAxis : { 
+													label : { 
+                                                        visible : true, 
+                                                        hideSubLevels : true
+                                                    },
+                                                    title : {visible:false},
+                                                    layout : {
+                                                        maxWidth : '100px'
+                                                    }
+												}, 
+												plotArea:{
+                                                    adjustScale : true,
+                                                    isSmoothed : false, 
+                                                    dataLabel:{
+                                                        visible: true,
+                                                        hideWhenOverlap : false, 
+                                                        style : { fontSize : '10px' }, 
+                                                        type : 'value'
+													},
+													colorPalette : ['#F39200', '#6C6E70','#000000'],
+                                                    dataPointSize : { min : 1 } 
+												}, 
+												title : { text:'Flavor-Sales', visible:false }, 
+												legend: { 
+													visible: false, 
+													isScrollable : false, 
+													title: { text : '', visible: false } 
+												} }">
+									<viz:dataset>
+										<viz.data:FlattenedDataset data="{chart>/requester}">
+											<viz.data:dimensions>
+												<viz.data:DimensionDefinition name="{=${i18n>RequesterFullName}}"
+													value="{chart>RequesterFullName}" />
+											</viz.data:dimensions>
+											<viz.data:measures>
+												<viz.data:MeasureDefinition name="{i18n>Count}" value="{chart>Count}" />
+											</viz.data:measures>
+										</viz.data:FlattenedDataset>
+									</viz:dataset>
+									<viz:feeds>
+										<viz.feeds:FeedItem uid="valueAxis" type="Measure"
+											values="{= [${i18n>Count}]}" />
+										<viz.feeds:FeedItem uid="categoryAxis" type="Dimension"
+											values="{= [${i18n>RequesterFullName}]}" />
+									</viz:feeds>
+								</viz:VizFrame>
+							</commons:content>
+						</commons:ChartContainerContent>
+					</commons:content>
+				</commons:ChartContainer>
+		</f:content>
+	</f:Card>
+</core:FragmentDefinition>

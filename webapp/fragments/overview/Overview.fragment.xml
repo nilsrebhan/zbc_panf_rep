@@ -21,9 +21,10 @@
 			<f:items>
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammBukrsType" type="XML"/>
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammBukrsStatus" type="XML"/>
-				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammBukrsHC" type="XML"/>		
+				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammBukrsHC" type="XML"/>
 				<!--<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammSfMa" type="XML"/>		
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammSfMag" type="XML"/>-->		
+				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammRequester" type="XML"/>
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.DiagrammDepartment" type="XML"/>
 				<core:Fragment xmlns:core="sap.ui.core" fragmentName="phs.hcm.zbcpanfrep.fragments.overview.CardOldest" type="XML"/>		
 			</f:items>
