@@ -1,5 +1,5 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
-    <Dialog id="processDialog" title="{SfStellBezText}" showHeader="true" resizable="true" contentWidth="750px">
+    <Dialog id="processDialog" title="{Stellenb}" showHeader="true" resizable="true" contentWidth="750px">
     	<IconTabBar class="sapUiResponsiveContentPadding">
 		    <items>
                 <IconTabFilter
@@ -14,6 +14,10 @@
                             <Text  text="{Kostl}" />
                             <Label text="{i18n>ReferenceNumber}" />
                             <Text  text="{ReferenceNumber}" />
+                            <Label text="{i18n>Requester}" />
+                            <Text  text="{RequesterFirstName} {RequesterLastName}" />
+                            <Label text="{i18n>Processor}" />
+                            <Text  text="{ProcessorFirstname} {ProcessorLastname}" />
                         </f:content>
                     </f:SimpleForm>
                 </IconTabFilter>
@@ -21,8 +25,10 @@
                     text="{i18n>tab-position-information}">
                     <f:SimpleForm singleContainerFullSize="false" >
                         <f:content>
-                            <Label text="{i18n>AusStat}" />
-                            <Text  text="{AusStat}" />
+                            <Label text="{i18n>Beschaeftigung}" />
+                            <Text  text="{EmploymentTypeText}" />
+                            <Label text="{i18n>BeschAusText}" />
+                            <Text  text="{BeschAusText}" />
                         </f:content>
                     </f:SimpleForm>
                 </IconTabFilter>
@@ -30,8 +36,6 @@
                     text="{i18n>tab-posting}">
                     <f:SimpleForm singleContainerFullSize="false" >
                         <f:content>
-                            <Label text="{i18n>AuschreibtxtHinw}" />
-                            <Text  text="{AuschreibtxtHinw}" />
                             <Label text="{i18n>Auschreibtxt}" />
                             <FormattedText htmlText="{Auschreibtxt}"/>
                         </f:content>

@@ -13,7 +13,7 @@
 			<List items="{chart>/oldest}" includeItemInSelection="true" busy="{chart>/busy}" mode="None">
 				<!--<StandardListItem title="{chart>SfStellBezText}" description="{i18n>startedAt}: { path: 'chart>InitDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"
 				info="{chart>Status}"/>-->
-				<StandardListItem title="{chart>SfStellBezText}" 
+				<StandardListItem title="{chart>Stellenb}" 
 				info="{ path: 'chart>InitDate', 
 				type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" type="Active" press=".onOpenRequestPopover($event, ${chart>ProcessGuid})"
 				description="{chart>ReferenceNumber}" infoState="Warning"/>

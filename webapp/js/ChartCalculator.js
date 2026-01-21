@@ -193,13 +193,15 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
 
     var data = [];
 
-    for (let index = 0; index < aData.length; index++) {
+    /*for (let index = 0; index < aData.length; index++) {
       const panf = aData[index];
       
       if(panf.Status === 'STARTED' || panf.Status === 'COMPLETED' || panf.Status === 'WITHDRAWN' || panf.Status === 'ERROR' ){
         data.push(panf);
       }
-    }
+    }*/
+
+    data = aData;
 
     var s = {
       Bukrs : 0,

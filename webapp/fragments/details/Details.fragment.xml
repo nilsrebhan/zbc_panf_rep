@@ -36,6 +36,13 @@
 					<m:Text text="{StatusText}" wrapping="false" />
 				</template>
 			</Column>
+			<!-- Completed -->
+			<Column sortProperty="Completed" filterProperty="Completed" hAlign="Center" minWidth="120px">
+				<m:Label text="{i18n>Completed}"  wrapping="true"/>
+				<template>
+					<m:Text  text="{ path: 'Completed', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }" />
+				</template>
+			</Column>
 			<!-- Requester-->
 			<Column sortProperty="RequesterLastName" filterProperty="RequesterLastName" hAlign="Begin" minWidth="150px">
 				<m:Label text="{i18n>Requester}"  wrapping="true"/>
@@ -86,10 +93,10 @@
 				</template>
 			</Column>
 			<!-- Stellenbezeichnung-->
-			<Column sortProperty="SfStellBezText" filterProperty="SfStellBezText" hAlign="Begin" minWidth="200px">
-				<m:Label text="{i18n>SfStellBezText}"  wrapping="true"/>
+			<Column sortProperty="Stellenb" filterProperty="Stellenb" hAlign="Begin" minWidth="200px">
+				<m:Label text="{i18n>Stellenb}"  wrapping="true"/>
 				<template>
-					<m:Text text="{SfStellBezText}" wrapping="true" />
+					<m:Text text="{Stellenb}" wrapping="true" />
 				</template>
 			</Column>
 			<!--
