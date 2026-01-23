@@ -4,16 +4,22 @@ sap.ui.define([
     "../js/ChartCalculator",
     "sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
-    "sap/ui/core/Fragment"
-], (Base, AAAFunctions,ChartCalculator, Filter,FilterOperator,Fragment) => {
+    "sap/ui/core/Fragment",
+    "../model/formatter",
+    "sap/ui/model/json/JSONModel"
+], (Base, AAAFunctions,ChartCalculator, Filter,FilterOperator,Fragment,formatter,JSONModel) => {
     "use strict";
 
     return Base.extend("phs.hcm.zbcpanfrep.controller.Overview", {
+
+        formatter: formatter,
+
         onInit: function () {
 
-
-
             try {
+                var viewModel = new JSONModel({ busy : true });
+                this.getView().setModel(viewModel,"viewModel");
+
                 this.AAAFunctions = new AAAFunctions(this);
                 this.AAAFunctions.assignComponentModels(this);
                 
@@ -26,6 +32,9 @@ sap.ui.define([
 
                     this.startKPIRefresh();
                 }.bind(this));
+
+                
+
             } catch (e) {
                 console.error("Fehler beim Laden von ME", e);
             }
@@ -205,6 +214,12 @@ sap.ui.define([
         },
         onCloseDialog : function (oEvent) {
             oEvent.getSource().getParent().close();
-        }
+        },
+        onPanfRequested : function(oEvent){
+            this.getView().getModel("viewModel").setProperty("/busy", true);
+        },
+        onPanfReceived : function(oEvent){
+            this.getView().getModel("viewModel").setProperty("/busy", false);
+        },
     });
 });

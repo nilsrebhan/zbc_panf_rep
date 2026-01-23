@@ -1,51 +1,120 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
-    <Dialog id="processDialog" title="{Stellenb}" showHeader="true" resizable="true" contentWidth="750px">
-    	<IconTabBar class="sapUiResponsiveContentPadding">
-		    <items>
-                <IconTabFilter
-                    text="{i18n>tab-org-data}">
-                    <f:SimpleForm singleContainerFullSize="false" >
-                        <f:content>
-                            <Label text="{i18n>BukrsText}" />
-                            <Text  text="{BukrsText}" />
-                            <Label text="{i18n>DepartmentText}" />
-                            <Text  text="{DepartmentText}" />
-                            <Label text="{i18n>Kostl}" />
-                            <Text  text="{Kostl}" />
-                            <Label text="{i18n>ReferenceNumber}" />
-                            <Text  text="{ReferenceNumber}" />
-                            <Label text="{i18n>Requester}" />
-                            <Text  text="{RequesterFirstName} {RequesterLastName}" />
-                            <Label text="{i18n>Processor}" />
-                            <Text  text="{ProcessorFirstname} {ProcessorLastname}" />
-                        </f:content>
-                    </f:SimpleForm>
-                </IconTabFilter>
-                <IconTabFilter
-                    text="{i18n>tab-position-information}">
-                    <f:SimpleForm singleContainerFullSize="false" >
-                        <f:content>
-                            <Label text="{i18n>Beschaeftigung}" />
-                            <Text  text="{EmploymentTypeText}" />
-                            <Label text="{i18n>BeschAusText}" />
-                            <Text  text="{BeschAusText}" />
-                        </f:content>
-                    </f:SimpleForm>
-                </IconTabFilter>
-                <IconTabFilter
-                    text="{i18n>tab-posting}">
-                    <f:SimpleForm singleContainerFullSize="false" >
-                        <f:content>
-                            <Label text="{i18n>Auschreibtxt}" />
-                            <FormattedText htmlText="{Auschreibtxt}"/>
-                        </f:content>
-                    </f:SimpleForm>
-                </IconTabFilter>
-            </items>
-        </IconTabBar>
-        <endButton>
-        <Button text="{i18n>close}" press="onCloseDialog"/>
-        </endButton>
-    
-    </Dialog>
+	<Dialog id="processDialog" title="{Stellenb}" showHeader="true" resizable="true" contentWidth="90%">
+		<IconTabBar class="sapUiResponsiveContentPadding">
+			<items>
+				<IconTabFilter text="{i18n>tab-org-data}">
+					<f:SimpleForm singleContainerFullSize="false">
+						<f:content>
+							<Label text="{i18n>BukrsText}" />
+							<Text text="{BukrsText}" />
+							<Label text="{i18n>DepartmentText}" />
+							<Text text="{DepartmentText}" />
+							<Label text="{i18n>Kostl}" />
+							<Text text="{Kostl}" />
+							<Label text="{i18n>ReferenceNumber}" />
+							<Text text="{ReferenceNumber}" />
+							<Label text="{i18n>Requester}" />
+							<Text text="{RequesterFirstName} {RequesterLastName}" />
+							<Label text="{i18n>Processor}" />
+							<Text text="{ProcessorFirstname} {ProcessorLastname}" />
+						</f:content>
+					</f:SimpleForm>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>tab-position-information}">
+					<f:SimpleForm singleContainerFullSize="false">
+						<f:content>
+							<Label text="{i18n>Beschaeftigung}" />
+							<Text text="{EmploymentTypeText}" />
+							<Label text="{i18n>BeschAusText}" />
+							<Text text="{BeschAusText}" />
+						</f:content>
+					</f:SimpleForm>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>tab-posting}">
+					<f:SimpleForm singleContainerFullSize="false">
+						<f:content>
+							<Label text="{i18n>Auschreibtxt}" />
+							<FormattedText htmlText="{Auschreibtxt}" />
+						</f:content>
+					</f:SimpleForm>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>process-steps}">
+					<Table noDataText="{i18n>tableNoDataText}"
+						items="{path: 'toSteps', parameters:{batchGroupId : 'toSteps'}, templateShareable: false}"
+						itemPress="handleStepPress"
+						class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+						<items>
+							<ColumnListItem id="columnStepItem" vAlign="Middle">
+								<cells>
+									<ObjectIdentifier id="stepName" title="{StepName}" class="sapMTableContentMargin" />
+									<ObjectAttribute id="processor" text="{Processor}" class="sapMTableContentMargin" />
+									<ObjectAttribute id="startDate"
+										text="{ path:'StartDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' }}"
+										class="sapMTableContentMargin" />
+									<ObjectAttribute id="startTime"
+										text="{ path:'StartTime', formatter:'.formatter.formatTime'}"
+										class="sapMTableContentMargin" />
+									<ObjectAttribute id="completionDate"
+										text="{ path:'CompletionDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' }}"
+										class="sapMTableContentMargin" />
+									<ObjectAttribute id="completionTime"
+										text="{ path:'CompletionTime', formatter:'.formatter.formatTime'}"
+										class="sapMTableContentMargin" />
+									<ObjectStatus id="stepStatus"
+										text="{ path:'StepStatus', formatter:'.formatter.formatCurrentStatusText'}"
+										state="{path:'toSteps', formatter:'.formatter.formatItemStatus'}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+						<columns>
+							<Column>
+								<header>
+									<Text text="{i18n>stepName}" />
+								</header>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Begin">
+								<header>
+									<Text text="{i18n>tableProcessProcessorColumnTitle}" />
+								</header>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+								<header>
+									<Text text="{i18n>startDate}" />
+								</header>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+								<header>
+									<Text text="{i18n>startTime}" />
+								</header>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+								<header>
+									<Text text="{i18n>completionDate}" />
+								</header>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+								<header>
+									<Text text="{i18n>completionTime}" />
+								</header>
+							</Column>
+							<Column hAlign="Begin">
+								<header>
+									<Text text="{i18n>tableProcessStatusColumnTitle}" />
+								</header>
+							</Column>
+						</columns>
+					</Table>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>process-Notes}">
+					<List id="feedComment" showSeparators="Inner" noDataText="{i18n>no-notes}" items="{path: 'toNotes', parameters:{batchGroupId : 'toNotes'}, templateShareable: false}">
+						<FeedListItem senderActive="false" showIcon="false" text="{Content}" sender="{Firstname} {Lastname}" timestamp="{ path:'CreatedDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' }}"/>
+					</List>
+				</IconTabFilter>
+			</items>
+		</IconTabBar>
+		<endButton>
+			<Button text="{i18n>close}" press="onCloseDialog" />
+		</endButton>
+
+	</Dialog>
 </core:FragmentDefinition>
