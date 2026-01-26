@@ -9,8 +9,12 @@
 							<Text text="{BukrsText}" />
 							<Label text="{i18n>DepartmentText}" />
 							<Text text="{DepartmentText}" />
+							<Label text="{i18n>BtrtlText}" />
+							<Text text="{BtrtlText}" />
 							<Label text="{i18n>Kostl}" />
 							<Text text="{Kostl}" />
+							<Label text="{i18n>HcApprovedBudg}" class="sapUiTinyMarginTop"/>
+							<CheckBox selected="{HcApprovedBudg}" editable="false"/>
 							<Label text="{i18n>ReferenceNumber}" />
 							<Text text="{ReferenceNumber}" />
 							<Label text="{i18n>Requester}" />
@@ -27,6 +31,13 @@
 							<Text text="{EmploymentTypeText}" />
 							<Label text="{i18n>BeschAusText}" />
 							<Text text="{BeschAusText}" />
+							<Label text="{i18n>Stellenb}" />
+							<Text text="{Stellenb}" />
+							<Label text="{i18n>BisStell}" visible="{=${Type} === 'R'}"/>
+							<Text text="{BisStellFirstName} {BisStellLastName} ({BisStell})" visible="{=${Type} === 'R'}"/>
+							<Label text="{i18n>Nachbesetzung}" wrapping="true" visible="{=${Type} === 'R'}"/>
+							<Text text="{Nachbesetzung}" visible="{=${Type} === 'R'}"/>
+							
 						</f:content>
 					</f:SimpleForm>
 				</IconTabFilter>
@@ -109,6 +120,27 @@
 					<List id="feedComment" showSeparators="Inner" noDataText="{i18n>no-notes}" items="{path: 'toNotes', parameters:{batchGroupId : 'toNotes'}, templateShareable: false}">
 						<FeedListItem senderActive="false" showIcon="false" text="{Content}" sender="{Firstname} {Lastname}" timestamp="{ path:'CreatedDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' }}"/>
 					</List>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>tab-sf}" visible="{=${me>/UserContext} === 'HR_ADMIN'}">
+				<f:SimpleForm singleContainerFullSize="false">
+						<f:content>
+							<Label text="{i18n>SfMa}" />
+							<Text text="{SfMaText}" />
+							<Label text="{i18n>SfMag}" />
+							<Text text="{SfMagText}" />
+							<Label text="{i18n>SfStellBez}" />
+							<Text text="{SfStellBez}" />
+							<Label text="{i18n>SfJobFam}" />
+							<Text text="{SfJobFam}" />
+							<Label text="{i18n>SfJobCluster}" />
+							<Text text="{SfJobCluster}" />
+							<Label text="{i18n>SfPosition}" />
+							<Text text="{SfPosition}" />
+							<Label text="{i18n>SfJobAquali}" />
+							<Text text="{SfJobAquali}" />
+							
+						</f:content>
+					</f:SimpleForm>
 				</IconTabFilter>
 			</items>
 		</IconTabBar>
