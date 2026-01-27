@@ -32,7 +32,7 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
 
     for (let index = 0; index < aData.length; index++) {
       const panf = aData[index];
-      if(panf.SfStellBezText !== "" && panf.Status === 'STARTED'){
+      if(panf.Status === 'STARTED'){
         data.push(panf);
       }
     }

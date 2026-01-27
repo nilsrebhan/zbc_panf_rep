@@ -130,6 +130,13 @@
           "target": [
             "TargetOverview"
           ]
+        },
+        {
+          "name": "Showpanf",
+          "pattern": "showpanf/{id}",
+          "target": [
+            "TargetOverview"
+          ]
         }
       ],
       "targets": {

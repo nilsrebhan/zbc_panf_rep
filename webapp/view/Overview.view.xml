@@ -33,7 +33,7 @@
 			</f:header>
 			<f:content>
 				<IconTabBar
-		id="idIconTabBarNoIcons"
+		id="iconTabBar"
 		class="sapUiResponsiveContentPadding" headerMode="Inline" tabDensityMode="Compact" >
 		<items>
 			<IconTabFilter text="{i18n>overview-tab}" key="info">

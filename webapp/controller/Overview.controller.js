@@ -33,7 +33,7 @@ sap.ui.define([
                     this.startKPIRefresh();
                 }.bind(this));
 
-                
+                this.getOwnerComponent().getRouter().getRoute("Showpanf").attachPatternMatched(this._onStartPanfMatched, this);
 
             } catch (e) {
                 console.error("Fehler beim Laden von ME", e);
@@ -189,6 +189,7 @@ sap.ui.define([
             href = href + "&/ObjectId/" + o.ProcessGuid;
            sap.m.URLHelper.redirect(href, true);
         },
+        
         onOpenRequestPopover : function(oEvent, id){
             var oView = this.getView();
 
@@ -221,5 +222,14 @@ sap.ui.define([
         onPanfReceived : function(oEvent){
             this.getView().getModel("viewModel").setProperty("/busy", false);
         },
+        _onStartPanfMatched : function(oEvent){
+            try {
+                var id = oEvent.getParameter("arguments").id;
+                this.getView().byId("iconTabBar").setSelectedKey("details");
+                this.onOpenRequestPopover(oEvent, id);
+            } catch (error) {
+                
+            }
+        }
     });
 });
