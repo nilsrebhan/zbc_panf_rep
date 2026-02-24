@@ -59,6 +59,7 @@ sap.ui.define([
 			var oInitialState = {
 				company : [],
 				department : [],
+				personnelSubArea : [],
 				HcPlanung : "2",
 				HcApprovedBudg : "2",
 				fromDate : null,

@@ -93,6 +93,25 @@ sap.ui.define([
 				aFilters.push(oDepartmentFilter);
 			
             }
+            // Personalteilbereich BTRTL
+            var btrtls = this.getView().getModel("filterModel").getProperty("/filters/personnelSubArea")
+            if(btrtls && btrtls.length > 0){
+
+                var aBtrtlFilters = [];
+
+					for (let index = 0; index < btrtls.length; index++) {
+						const btrtl = btrtls[index];
+						aBtrtlFilters.push(new Filter("Btrtl", FilterOperator.EQ, btrtl));
+					}
+
+					var oBtrtlFilter = new sap.ui.model.Filter({
+						filters: aBtrtlFilters,
+						and : false
+					});
+					
+				aFilters.push(oBtrtlFilter);
+			
+            }
             // HC Planung
             var hcPlanung  = this.getView().getModel("filterModel").getProperty("/filters/HcPlanung");
             if(hcPlanung && hcPlanung !== "2"){
@@ -107,12 +126,12 @@ sap.ui.define([
 			}
 
             //HcApprovedBudg
-            var HcApprovedBudg  = this.getView().getModel("filterModel").getProperty("/filters/HcApprovedBudg");
-            if(hcPlanung && hcPlanung !== "2"){
-				if(hcPlanung === "0"){ // Nein
+            var hcApprovedBudg  = this.getView().getModel("filterModel").getProperty("/filters/HcApprovedBudg");
+            if(hcApprovedBudg && hcApprovedBudg !== "2"){
+				if(hcApprovedBudg === "0"){ // Nein
 					aFilters.push(new Filter("HcApprovedBudg", FilterOperator.EQ, false));
 				}
-				if(hcPlanung === "1"){ // Ja
+				if(hcApprovedBudg === "1"){ // Ja
 					aFilters.push(new Filter("HcApprovedBudg", FilterOperator.EQ, true));
 				}
 
@@ -225,6 +244,7 @@ sap.ui.define([
         _onStartPanfMatched : function(oEvent){
             try {
                 var id = oEvent.getParameter("arguments").id;
+                id = id.split("&")[0];
                 this.getView().byId("iconTabBar").setSelectedKey("details");
                 this.onOpenRequestPopover(oEvent, id);
             } catch (error) {

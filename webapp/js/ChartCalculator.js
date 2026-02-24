@@ -210,6 +210,7 @@ sap.ui.define(["sap/ui/base/Object","./lodash"], function (BaseObject,lodash) {
       DRAFT : 0,
       STARTED : 0,
       ERROR : 0,
+      APPROVED : 0,
       COMPLETED : 0,
       WITHDRAWN : 0,
       ARCHIVED : 0,

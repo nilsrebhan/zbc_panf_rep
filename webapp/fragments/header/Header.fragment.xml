@@ -24,6 +24,16 @@
                         </MultiComboBox>
                     </fb:control>
                 </fb:FilterGroupItem>
+                <fb:FilterGroupItem name="filter-personnelSubArea" label="{i18n>personnelSubArea}" groupName="Group1" visibleInFilterBar="true">
+                    <fb:control>
+                        <MultiComboBox name="cb-personnelSubArea" selectionChange="onFilter" items="{
+												path: '/personnelSubAreaSet',
+												templateShareable: true
+											}" selectedKeys="{filterModel>/filters/personnelSubArea}">
+                            <core:Item key="{Btrtl}" text="{Btext} ({Btrtl})"/>
+                        </MultiComboBox>
+                    </fb:control>
+                </fb:FilterGroupItem>
                 <!--<fb:FilterGroupItem name="filter-HcPlanung" label="{i18n>HcPlanung}" groupName="Group1" visibleInFilterBar="true">
                     <fb:control>
                         <Select id="sel-HcPlanung"  selectedKey="{filterModel>/filters/HcPlanung}" change ="onFilter">
@@ -36,8 +46,8 @@
                 <fb:FilterGroupItem name="filter-HcApprovedBudg" label="{i18n>HcApprovedBudg}" groupName="Group1" visibleInFilterBar="true">
                     <fb:control>
                         <Select id="sel-HcApprovedBudg"  selectedKey="{filterModel>/filters/HcApprovedBudg}" change ="onFilter">
-                            <core:Item key="0" text="Nein" />
-                            <core:Item key="1" text="Ja" />
+                            <core:Item key="0" text="{i18n>no}" />
+                            <core:Item key="1" text="{i18n>yes}" />
                             <core:Item key="2" text="" />
                         </Select>
                     </fb:control>

@@ -21,6 +21,6 @@ builder:
           name: ZBC_PANF_REP
           description: Personalanforderung Reporting
           package: ZBC_PANF_REP_UI
-          transport: TSTK9A0YYY
+          transport: TSTK9A0ZE5
         exclude:
           - /test/

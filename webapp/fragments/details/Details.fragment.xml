@@ -37,6 +37,13 @@
 					<m:Text text="{StatusText}" wrapping="false" />
 				</template>
 			</Column>
+			<!-- Processor-->
+			<Column sortProperty="ProcessorLastname" filterProperty="ProcessorLastname" hAlign="Begin" minWidth="150px">
+				<m:Label text="{i18n>Processor}"  wrapping="true"/>
+				<template>
+					<m:Text text="{ProcessorFirstname} {ProcessorLastname}" wrapping="false" />
+				</template>
+			</Column>
 			<!-- Completed -->
 			<Column sortProperty="Completed" filterProperty="Completed" hAlign="Center" minWidth="120px">
 				<m:Label text="{i18n>Completed}"  wrapping="true"/>
@@ -71,7 +78,7 @@
 				</template>
 			</Column>
 			<!-- Type -->
-			<Column sortProperty="Type" filterProperty="Type" hAlign="Center" minWidth="150px">
+			<Column sortProperty="Type" filterProperty="Type" hAlign="Begin" minWidth="150px">
 				<m:Label text="{i18n>Type}"  wrapping="true"/>
 				<template>
 					<m:HBox justifyContent="Center">
@@ -80,17 +87,25 @@
 					</m:HBox>
 				</template>
 			</Column>
-			<Column sortProperty="PerskText" filterProperty="PerskText" hAlign="Begin" minWidth="150px">
+			<!-- Mitarbeiterkreis-->
+			<!-- <Column sortProperty="PerskText" filterProperty="PerskText" hAlign="Begin" minWidth="150px">
 				<m:Label text="{i18n>PerskText}" wrapping="true" />
 				<template>
 					<m:Text text="{PerskText}" wrapping="false" />
 				</template>
-			</Column>
+			</Column>-->
 			<!--Beschaeftigung -->
 			<Column sortProperty="EmploymentTypeText" filterProperty="EmploymentTypeText" hAlign="Begin" minWidth="150px">
 				<m:Label text="{i18n>EmploymentType}"  wrapping="true"/>
 				<template>
 					<m:Text text="{EmploymentTypeText}" wrapping="false" />
+				</template>
+			</Column>
+			<!-- BeschAus -->
+			<Column sortProperty="BeschAusText" filterProperty="BeschAusText" hAlign="Begin" minWidth="180px">
+				<m:Label text="{i18n>BeschAus}"  wrapping="true"/>
+				<template>
+					<m:Text text="{BeschAusText}" wrapping="false" />
 				</template>
 			</Column>
 			<!-- Stellenbezeichnung-->
