@@ -138,9 +138,12 @@ sap.ui.define([
 				// wenn keine Option gewählt ist, wird kein Filter gesendet
 			}
             //From Date
-            var fromDate  = this.getView().byId("dp--from-date").getDateValue()
-            if(fromDate){
-                aFilters.push(new Filter("InitDate", FilterOperator.GE, fromDate));
+            //var fromDate  = this.getView().byId("dp--from-date").getDateValue()
+            if(this.getView().byId("dp--from-date").getDateValue()){
+                var fromDate = new Date(this.getView().byId("dp--from-date").getDateValue().getTime() - this.getView().byId("dp--from-date").getDateValue().getTimezoneOffset() * 60 *1000);
+                if(fromDate){
+                    aFilters.push(new Filter("InitDate", FilterOperator.GE, fromDate));
+                }
             }
             // Status
             var status = this.getView().getModel("filterModel").getProperty("/filters/status")

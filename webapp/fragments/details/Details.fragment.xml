@@ -1,5 +1,5 @@
 <core:FragmentDefinition xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns="sap.ui.table">
-	<Table id="table-overview" rows="{path:'/panfSet', parameters:{batchGroupId : 'panfOverview'} , events: { dataRequested :'.onPanfRequested', dataReceived: '.onPanfReceived' } }" selectionMode="MultiToggle" paste="onPaste" ariaLabelledBy="title" visibleRowCount="15"
+	<Table id="table-overview" rows="{path:'/panfSet', sorter: { path: 'ReferenceNumber', descending: true }, parameters:{batchGroupId : 'panfOverview'} , events: { dataRequested :'.onPanfRequested', dataReceived: '.onPanfReceived' } }" selectionMode="MultiToggle" paste="onPaste" ariaLabelledBy="title" visibleRowCount="15"
 	busy="{viewModel>/busy}">
 		<extension>
 		</extension>
