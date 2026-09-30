@@ -16,7 +16,7 @@
       ],
       "args": [
         "--open",
-        "test/flp.html#app-preview?par=65D7BA81-A8A8-45D4-8D4E-867206FC4D6B"
+        "test/flp.html#app-preview"
       ],
       "console": "internalConsole",
       "internalConsoleOptions": "openOnSessionStart",
@@ -24,7 +24,9 @@
       "env": {
         "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zbc_panf_rep\"}",
         "FIORI_TOOLS_BACKEND_CONFIG": "[{\"path\":\"/sap\",\"url\":\"https://tst_001_cloning.dest\",\"destination\":\"TST_001_CLONING\"}]",
-        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false"
+        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false&par=65D7BA81-A8A8-45D4-8D4E-867206FC4D6B",
+        "FIORI_TOOLS_UI5_VERSION": "1.71.77",
+        "FIORI_TOOLS_UI5_URI": "https://ui5.sap.com"
       }
     }
   ]

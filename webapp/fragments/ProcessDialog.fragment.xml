@@ -3,7 +3,7 @@
 		<IconTabBar class="sapUiResponsiveContentPadding">
 			<items>
 				<IconTabFilter text="{i18n>tab-org-data}">
-					<f:SimpleForm singleContainerFullSize="false">
+					<f:SimpleForm singleContainerFullSize="false" layout="GridLayout">
 						<f:content>
 							<Label text="{i18n>BukrsText}" />
 							<Text text="{BukrsText}" />
@@ -25,7 +25,7 @@
 					</f:SimpleForm>
 				</IconTabFilter>
 				<IconTabFilter text="{i18n>tab-position-information}">
-					<f:SimpleForm singleContainerFullSize="false">
+					<f:SimpleForm singleContainerFullSize="false" layout="GridLayout">
 						<f:content>
 							<Label text="{i18n>Beschaeftigung}" />
 							<Text text="{EmploymentTypeText}" />
@@ -35,7 +35,7 @@
 							<Text text="{Stellenb}" />
 							<Label text="{i18n>BisStell}" visible="{=${Type} === 'R'}"/>
 							<Text text="{BisStellFirstName} {BisStellLastName} ({BisStell})" visible="{=${Type} === 'R'}"/>
-							<Label text="{i18n>Nachbesetzung}" wrapping="true" visible="{=${Type} === 'R'}"/>
+							<Label text="{i18n>Nachbesetzung}" wrapping="true" visible="{=${Type} === 'R'}" />
 							<Text text="{Nachbesetzung}" visible="{=${Type} === 'R'}"/>
 							
 						</f:content>

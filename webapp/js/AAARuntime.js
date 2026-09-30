@@ -92,10 +92,10 @@ sap.ui.define([
 				this._oRuntimeModel.setProperty("/featureMode", false);
 
 			} catch (err) {
-				sap.ui.getCore().getMessageManager().addMessages(new Message({
+				/*sap.ui.getCore().getMessageManager().addMessages(new Message({
 					message: this.getModel("i18n").getResourceBundle().getText("missingPar"),
 					type: "Error"
-				}));
+				}));*/
 				this.checkMessages();
 			}
 		},
