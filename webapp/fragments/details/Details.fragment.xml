@@ -34,7 +34,18 @@
 			<Column sortProperty="StatusText" filterProperty="StatusText" hAlign="Center" minWidth="120px">
 				<m:Label text="{i18n>Status}"  wrapping="true"/>
 				<template>
+				<m:VBox>
 					<m:Text text="{StatusText}" wrapping="false" />
+				</m:VBox>	
+				</template>
+			</Column>
+			<!-- StepStatusText -->
+			<Column sortProperty="StepStatusText" filterProperty="StepStatusText" hAlign="Center" minWidth="120px">
+				<m:Label text="{i18n>StepStatusText}"  wrapping="true"/>
+				<template>
+				<m:VBox>
+					<m:Text text="{StepStatusText}" wrapping="false" />
+				</m:VBox>	
 				</template>
 			</Column>
 			<!-- Processor-->
