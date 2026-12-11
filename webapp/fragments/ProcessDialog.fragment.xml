@@ -71,9 +71,10 @@
 									<ObjectAttribute id="completionTime"
 										text="{ path:'CompletionTime', formatter:'.formatter.formatTime'}"
 										class="sapMTableContentMargin" />
-									<ObjectStatus id="stepStatus"
+									<ObjectStatus id="status"
 										text="{ path:'StepStatus', formatter:'.formatter.formatCurrentStatusText'}"
-										state="{path:'toSteps', formatter:'.formatter.formatItemStatus'}" />
+										state="{path:'toSteps', formatter:'.formatter.formatItemStatus'}" class="sapMTableContentMargin"/>
+									<ObjectStatus id="stepStatus"	text="{ path:'StepStatusText'}"/>
 								</cells>
 							</ColumnListItem>
 						</items>
@@ -111,6 +112,11 @@
 							<Column hAlign="Begin">
 								<header>
 									<Text text="{i18n>tableProcessStatusColumnTitle}" />
+								</header>
+							</Column>
+							<Column hAlign="Begin">
+								<header>
+									<Text text="{i18n>tableProcessStepStatusColumnTitle}" />
 								</header>
 							</Column>
 						</columns>

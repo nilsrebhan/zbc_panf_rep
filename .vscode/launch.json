@@ -28,6 +28,32 @@
         "FIORI_TOOLS_UI5_VERSION": "1.71.77",
         "FIORI_TOOLS_UI5_URI": "https://ui5.sap.com"
       }
+    },
+    {
+      "name": "HR",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "npx",
+      "windows": {
+        "runtimeExecutable": "npx.cmd"
+      },
+      "runtimeArgs": [
+        "fiori",
+        "run"
+      ],
+      "args": [
+        "--open",
+        "test/flp.html#app-preview"
+      ],
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std",
+      "env": {
+        "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zbc_panf_rep\"}",
+        "FIORI_TOOLS_BACKEND_CONFIG": "[{\"destination\":\"TST_001_CLONING\",\"url\":\"https://tst_001_cloning.dest\",\"path\":\"/sap\"}]",
+        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false"
+      }
     }
   ]
 }
